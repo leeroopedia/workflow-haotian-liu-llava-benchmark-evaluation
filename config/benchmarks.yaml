@@ -1,0 +1,82 @@
+# Benchmark Evaluation Configuration
+# Edit these paths and parameters to match your setup.
+
+# Model settings
+model:
+  model_path: "liuhaotian/llava-v1.5-13b"
+  model_base: null
+  conv_mode: "vicuna_v1"
+
+# Generation settings
+generation:
+  temperature: 0       # 0 = greedy decoding for reproducibility
+  top_p: null
+  num_beams: 1
+  max_new_tokens: 128
+
+# Multi-GPU inference
+inference:
+  num_chunks: 1        # Set to number of available GPUs
+  batch_size: 1
+
+# Base data directory (where eval.zip is extracted)
+data_dir: "./playground/data/eval"
+
+# Benchmark-specific settings
+benchmarks:
+  vqav2:
+    question_file: "vqav2/llava_vqav2_mscoco_test-dev2015.jsonl"
+    image_folder: "vqav2/test2015"
+    answers_dir: "vqav2/answers"
+    split: "llava_vqav2_mscoco_test-dev2015"
+
+  gqa:
+    question_file: "gqa/llava_gqa_testdev_balanced.jsonl"
+    image_folder: "gqa/images"
+    answers_dir: "gqa/answers"
+
+  textvqa:
+    question_file: "textvqa/llava_textvqa_val_v051_ocr.jsonl"
+    image_folder: "textvqa/train_images"
+    answers_dir: "textvqa/answers"
+    annotation_file: "textvqa/TextVQA_0.5.1_val.json"
+
+  pope:
+    question_file: "pope/llava_pope_test.jsonl"
+    image_folder: "pope/val2014"
+    answers_dir: "pope/answers"
+    annotation_dir: "pope/coco"
+
+  scienceqa:
+    question_file: "scienceqa/llava_test_CQM-A.json"
+    image_folder: "scienceqa/images/test"
+    answers_dir: "scienceqa/answers"
+    base_dir: "scienceqa"
+
+  mme:
+    question_file: "MME/llava_mme.jsonl"
+    image_folder: "MME/MME_Benchmark_release_version"
+    answers_dir: "MME/answers"
+
+  mmbench:
+    question_file: "mmbench/mmbench_dev_20230712.tsv"
+    image_folder: "mmbench/images"
+    answers_dir: "mmbench/answers"
+    annotation_file: "mmbench/mmbench_dev_20230712.tsv"
+
+  seed:
+    question_file: "seed_bench/llava-seed-bench.jsonl"
+    image_folder: "seed_bench"
+    answers_dir: "seed_bench/answers"
+
+  llavabench:
+    question_file: "llava-bench-in-the-wild/questions.jsonl"
+    image_folder: "llava-bench-in-the-wild/images"
+    answers_dir: "llava-bench-in-the-wild/answers"
+    context_file: "llava-bench-in-the-wild/context.jsonl"
+    reviews_dir: "llava-bench-in-the-wild/reviews"
+
+  vizwiz:
+    question_file: "vizwiz/llava_test.jsonl"
+    image_folder: "vizwiz/test"
+    answers_dir: "vizwiz/answers"
